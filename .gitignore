@@ -1,0 +1,36 @@
+# Private credentials, native state and provisioned tools
+.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated experiments and historical acceptance outputs
+runs/
+audit_*/
+SML_Workbench_Iteration.patch*.txt
+.iteration-*
+
+# Dependencies, builds, caches and binaries
+.venv/
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/dist/
+backend/target/
+backend/src/main/resources/static/
+app/
+.DS_Store
+*.log
+*.jar
+*.class
+*.zip
+*.tar
+*.tar.gz
+*.sqlite*
+*.db
+*.pdf
+*.pptx
+*.png
+*.ttf

@@ -1,0 +1,39 @@
+name: sml_workbench_container
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.workbench
+    environment:
+      AAT_DB_URL: jdbc:postgresql://db:5432/sml_aat
+      AAT_DB_USER: aat
+      AAT_DB_PASSWORD: ${AAT_CONTAINER_DB_PASSWORD:?Set the local container password}
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - runs:/opt/workbench/runs
+    healthcheck:
+      test: ["CMD", "/opt/venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/api/runs', timeout=2).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: sml_aat
+      POSTGRES_USER: aat
+      POSTGRES_PASSWORD: ${AAT_CONTAINER_DB_PASSWORD:?Set the local container password}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "aat", "-d", "sml_aat"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  db_data:
+  runs:

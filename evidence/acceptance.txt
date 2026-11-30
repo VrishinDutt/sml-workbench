@@ -1,0 +1,11 @@
+waiting for server to start.... done
+server started
+PASS valid execution / excluded dates / mode / missing ID / retry / conflicting ID
+PASS browser submit / selected model / 8 rows / reload / mobile width / JS errors
+PASS | 2183 input rows | 2138 eligible | 25 model-fold scores | 722 common March targets | selected Tree / history
+PASS | 2183 input rows | 2138 eligible | 25 model-fold scores | 722 common March targets | selected Tree / history
+PASS | 2183 input rows | 2138 eligible | 40 model-fold scores | 722 common March targets | selected Tree / calendar
+PASS | 2183 input rows | 2138 eligible | 25 model-fold scores | 722 common March targets | selected Tree / history
+PASS | 2183 input rows | 2138 eligible | 25 model-fold scores | 722 common March targets | selected Tree / history
+PASS | 2183 input rows | 2138 eligible | 25 model-fold scores | 722 common March targets | selected Tree / history
+PASS application restart preserves complete run history and PostgreSQL result exactly matches standalone summary

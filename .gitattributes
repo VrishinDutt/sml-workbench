@@ -1,0 +1,5 @@
+# Preserve the hashed source extract and archived evidence byte for byte.
+data/*.csv -text whitespace=cr-at-eol
+evidence/*.csv -text whitespace=cr-at-eol
+# Keep the bundled font license's original formatting.
+report/fonts/OFL.txt -text whitespace=-blank-at-eol

@@ -1,0 +1,11 @@
+fold,group,features,alpha
+Feb 1–7,history,"lag1,lag24,lag2,lag3",0.1
+Feb 1–7,calendar,"lag1,lag24,lag2,lag3,hour_sin,hour_cos,weekend",100.0
+Feb 8–14,history,"lag1,lag24,lag2,lag3",0.1
+Feb 8–14,calendar,"lag1,lag24,lag2,lag3,hour_sin,hour_cos,weekend",100.0
+Feb 15–21,history,"lag1,lag24,lag2,lag3",0.1
+Feb 15–21,calendar,"lag1,lag24,lag2,lag3,hour_sin,hour_cos,weekend",100.0
+Feb 22–29,history,"lag1,lag24,lag2,lag3",0.1
+Feb 22–29,calendar,"lag1,lag24,lag2,lag3,hour_sin,hour_cos,weekend",100.0
+March,history,"lag1,lag24,lag2,lag3",0.1
+March,calendar,"lag1,lag24,lag2,lag3,hour_sin,hour_cos,weekend",0.1

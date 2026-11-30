@@ -1,0 +1,6 @@
+# Development extract
+Lukas Köster, Jan Bengsch and Kristina Norne Widell. Replication Data for Improving thermal energy efficiency in a Norwegian dairy utilising integrated CO₂ refrigeration systems, Zenodo v2, https://doi.org/10.5281/zenodo.22877098. Release licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Associated article https://doi.org/10.1016/j.ijrefrig.2025.10.001.
+The authors are credited for the meter series. This package adds the dated extract, features, analysis and visualizations.
+Source file 03_DATA_electric_boiler_consumption_in_kW.csv, 231861 bytes. Publisher MD5 b1ca57e4f4a8286d3c85578f9b53b00d. Independently computed SHA-256 ce7442d3e47aec732280a6681a757e178cc71e1740be003b283714fd4dad4558.
+The full public file was downloaded and hashed. A byte-preserving copy of the header and January–March rows stopped at the first April date prefix. Only the development extract was parsed for data, plotted or passed to models. The E08 April–May evaluation was never run.
+Extract SHA-256 800eb39ee080dcb43d30f33eabc517fa1962334bb1564a5c9d3f68f18bad4cde, 57614 bytes. The CSV has timezone-naive listed clock labels. Missing listed hours break the entire 24-hour history window. No imputation. No other meter stream or incident labels are used.

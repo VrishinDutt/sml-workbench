@@ -1,0 +1,76 @@
+fold,model,term,value
+Feb 1–7,Simple OLS,lag1,0.6985616611351089
+Feb 1–7,Simple OLS,intercept,30.280554714891622
+Feb 1–7,OLS / history,intercept,13.061446247787671
+Feb 1–7,OLS / history,lag1,0.5710480582026208
+Feb 1–7,OLS / history,lag24,0.22992891464862839
+Feb 1–7,OLS / history,lag2,0.05358571583057459
+Feb 1–7,OLS / history,lag3,0.019890339284953835
+Feb 1–7,OLS / calendar,intercept,52.97006421544541
+Feb 1–7,OLS / calendar,lag1,0.4699154511164567
+Feb 1–7,OLS / calendar,lag24,0.1305465070763581
+Feb 1–7,OLS / calendar,lag2,0.009648980517417931
+Feb 1–7,OLS / calendar,lag3,-0.02550660248742254
+Feb 1–7,OLS / calendar,hour_sin,20.66270909500686
+Feb 1–7,OLS / calendar,hour_cos,-20.333916534029047
+Feb 1–7,OLS / calendar,weekend,-41.170678358697636
+Feb 8–14,Simple OLS,lag1,0.7028417090172413
+Feb 8–14,Simple OLS,intercept,29.518249980735106
+Feb 8–14,OLS / history,intercept,13.40572966960616
+Feb 8–14,OLS / history,lag1,0.5837175567527318
+Feb 8–14,OLS / history,lag24,0.21721967582784435
+Feb 8–14,OLS / history,lag2,0.046516042428860635
+Feb 8–14,OLS / history,lag3,0.02119709112510597
+Feb 8–14,OLS / calendar,intercept,52.36704469453515
+Feb 8–14,OLS / calendar,lag1,0.48551354679240427
+Feb 8–14,OLS / calendar,lag24,0.11876755876312256
+Feb 8–14,OLS / calendar,lag2,0.004638670131141627
+Feb 8–14,OLS / calendar,lag3,-0.024596653753374394
+Feb 8–14,OLS / calendar,hour_sin,20.15866938696566
+Feb 8–14,OLS / calendar,hour_cos,-19.410717053479217
+Feb 8–14,OLS / calendar,weekend,-40.26985722740653
+Feb 15–21,Simple OLS,lag1,0.7087435015586997
+Feb 15–21,Simple OLS,intercept,28.869573241734997
+Feb 15–21,OLS / history,intercept,13.090814571858104
+Feb 15–21,OLS / history,lag1,0.5856454155758329
+Feb 15–21,OLS / history,lag24,0.21213601732991264
+Feb 15–21,OLS / history,lag2,0.06137849806057712
+Feb 15–21,OLS / history,lag3,0.011511737786650884
+Feb 15–21,OLS / calendar,intercept,51.21853648226157
+Feb 15–21,OLS / calendar,lag1,0.48912104163027
+Feb 15–21,OLS / calendar,lag24,0.11236735287224517
+Feb 15–21,OLS / calendar,lag2,0.020018777928808365
+Feb 15–21,OLS / calendar,lag3,-0.029893980310691702
+Feb 15–21,OLS / calendar,hour_sin,20.155230889721476
+Feb 15–21,OLS / calendar,hour_cos,-18.86794869612625
+Feb 15–21,OLS / calendar,weekend,-38.83948236958064
+Feb 22–29,Simple OLS,lag1,0.6971272378543137
+Feb 22–29,Simple OLS,intercept,30.003450852127912
+Feb 22–29,OLS / history,intercept,12.525986924533228
+Feb 22–29,OLS / history,lag1,0.569109411668017
+Feb 22–29,OLS / history,lag24,0.2243359745699055
+Feb 22–29,OLS / history,lag2,0.05430717338977197
+Feb 22–29,OLS / history,lag3,0.02931610389850413
+Feb 22–29,OLS / calendar,intercept,50.57264668610566
+Feb 22–29,OLS / calendar,lag1,0.47373636031658756
+Feb 22–29,OLS / calendar,lag24,0.12373293136037136
+Feb 22–29,OLS / calendar,lag2,0.013047598791551747
+Feb 22–29,OLS / calendar,lag3,-0.011498724217693894
+Feb 22–29,OLS / calendar,hour_sin,20.335427285925114
+Feb 22–29,OLS / calendar,hour_cos,-18.495237804882528
+Feb 22–29,OLS / calendar,weekend,-38.804436237375405
+March,Simple OLS,lag1,0.7026004077765956
+March,Simple OLS,intercept,29.72891759070899
+March,OLS / history,intercept,11.749252291781815
+March,OLS / history,lag1,0.5789086268838721
+March,OLS / history,lag24,0.23594079055606085
+March,OLS / history,lag2,0.03332629571114164
+March,OLS / history,lag3,0.03774830373464538
+March,OLS / calendar,intercept,48.88372189804163
+March,OLS / calendar,lag1,0.485081916879111
+March,OLS / calendar,lag24,0.13970905975828504
+March,OLS / calendar,lag2,-0.004594640086881622
+March,OLS / calendar,lag3,-0.0028999631116983227
+March,OLS / calendar,hour_sin,20.22153676864782
+March,OLS / calendar,hour_cos,-17.67819698876755
+March,OLS / calendar,weekend,-38.41693410782787
