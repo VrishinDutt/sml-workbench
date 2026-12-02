@@ -305,3 +305,13 @@ footer {
     margin-left: 4px;
   }
 }
+
+/* SML-P01: editorial hierarchy and open result summaries; no statistical changes. */
+.panel { border-radius: 2px; }
+.cards { gap: 24px; margin: 4px 0 22px; }
+.card { background: transparent; border: 0; border-top: 2px solid #a8b8a7; border-radius: 0; padding: 13px 0; margin: 0; }
+.metric-help, .history-help { font-size: .88rem; max-width: 88ch; }
+.metric-help { margin: 0 0 14px; }
+.overview { background: #eff0e8; }
+details p { max-width: 92ch; }
+@media (max-width: 680px) { .cards { gap: 3px; } .card { padding: 12px 0; } }

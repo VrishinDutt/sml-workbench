@@ -1,4 +1,4 @@
-name: sml_workbench_container
+name: sml_final_candidate
 
 services:
   app:
@@ -10,7 +10,7 @@ services:
       AAT_DB_USER: aat
       AAT_DB_PASSWORD: ${AAT_CONTAINER_DB_PASSWORD:?Set the local container password}
     ports:
-      - "127.0.0.1:8082:8080"
+      - "127.0.0.1:8083:8080"
     depends_on:
       db:
         condition: service_healthy

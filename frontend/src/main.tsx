@@ -65,6 +65,11 @@ function Results({ review, forecastPath }: { review: Review; forecastPath: strin
   const lo = Math.min(...rows.map((row) => row[period][metric]), 0);
   const fraction = (value: number) => ((value - lo) * 100) / (hi - lo || 1);
   const baseline = comparison.selectionGainVsPersistenceKw;
+  const explanations = {
+    mae: "MAE is mean absolute prediction error in kW. Lower is better. It gives each hourly error equal weight and can conceal rare large misses.",
+    rmse: "RMSE is the square root of mean squared prediction error, in kW. Lower is better. Large misses receive more weight, so its ranking can differ from MAE.",
+    r2: "R² is 1 − SSE/SST around this scoring period’s observed mean. Higher is better. Zero matches that mean benchmark; negative values are possible. It is not a percentage of causal explanation.",
+  };
   return (
     <>
       <div className="cards">
@@ -123,6 +128,7 @@ function Results({ review, forecastPath }: { review: Review; forecastPath: strin
             </label>
           </div>
         </div>
+        <p className="metric-help" aria-live="polite">{explanations[metric]} {period === "february" ? "696 common hourly targets across four expanding folds." : "722 common hourly targets, using a fixed January–February fit."}</p>
         <table>
           <thead>
             <tr>
@@ -168,7 +174,14 @@ function Results({ review, forecastPath }: { review: Review; forecastPath: strin
       </section>
       <ForecastExplorer path={forecastPath} selected={comparison.februarySelection} leader={comparison.marchLeader} models={comparison.models.map(m => m.name)} />
       <details className="panel">
+        <summary>How to interpret these differences</summary>
+        <p>The same scoring hours make comparisons fair within this study. The February-selected model and the lowest March error answer different questions: March had already been explored, so it is a development assessment.</p>
+        <p>The displayed kW gap is a descriptive performance difference. No significance test or confidence interval was computed. Practical value depends on operating decisions and the cost of overprediction versus underprediction; those costs were not measured.</p>
+        <p>Training fit describes the data used to estimate a model. Forward prediction errors assess later labels. Reopening the saved March blocks does not provide a new independent test.</p>
+      </details>
+      <details className="panel">
         <summary>History OLS diagnostics</summary>
+        <p>These are January–February training residuals for the history-only OLS model, not uncertainty intervals. Skew, changing residual spread and serial structure limit conventional independent-error inference. Coefficients describe predictive association, not causal effects.</p>
         <p>
           {result.rawRows.toLocaleString()} readings ·{" "}
           {result.eligibleRows.toLocaleString()} eligible with 24 hours of
@@ -267,7 +280,7 @@ function App() {
     <>
       <header className="top">
         <div className="wrap header-inner">
-          <span>Statistical Modeling / BMSCE</span>
+          <span>Statistical Modelling / BMSCE</span>
           <a href="#history">Run history</a>
         </div>
       </header>
@@ -286,6 +299,14 @@ function App() {
                 : "Loading reference…"}
           </p>
         </div>
+        <details className="panel overview" id="methodology">
+          <summary>Statistical question, models and limitations</summary>
+          <p>Can prior hourly demand and calendar information improve one-step electric-boiler power prediction beyond copying the previous reading? This study uses one public Norwegian dairy meter, January–March 2024, with no incident labels.</p>
+          <p><strong>Preparation:</strong> 2,183 readings become 2,138 eligible targets after requiring the target and 24 consecutive previous clock labels. No imputation. Listed times are timezone-naive; actual meter publication latency is unverified.</p>
+          <p><strong>Models:</strong> persistence, simple OLS, multiple OLS, standardized Ridge and a depth-4 regression tree. History-only mode compares five configurations; adding calendar inputs gives eight. Lag ranking, scaling and Ridge tuning use training data only. February pooled MAE selects the model; March assesses the fixed January–February refit.</p>
+          <p><strong>Configuration:</strong> lags 1 and 24 plus two training-selected lags from 2, 3, 6 and 12; calendar adds daily sine/cosine and weekend. Ridge alpha is selected from 0.1, 10 and 100 on the last seven training days. Tree minimum leaf size is 16 and random seed is 7.</p>
+          <p><strong>Scope:</strong> no statistical superiority, causal explanation, verified fault detection or energy-saving claim. April–May remains held. A shallow tree controls complexity but cannot guarantee transfer to another plant or season.</p>
+        </details>
         <section className="panel controls" aria-busy={busy}>
           <label>
             Experiment
@@ -325,6 +346,7 @@ function App() {
         {current && <Results key={id || "reference"} review={current} forecastPath={id ? `runs/${id}/forecast` : "reference/forecast"} />}
         <section className="panel" id="history">
           <h2>Run history</h2>
+          <p className="history-help">Reopen a completed UUID to inspect its own saved results. PostgreSQL retains run state and summary; matching run folders retain prediction exports. Persistence preserves evidence, while reproducibility also depends on the input hash, protocol and software versions.</p>
           {runs.length === 0 ? (
             <p>Completed comparisons appear here.</p>
           ) : (

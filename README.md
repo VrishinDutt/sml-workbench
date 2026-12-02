@@ -1,110 +1,68 @@
-# Dairy demand workbench — iteration
+# Canonical SML application candidate
 
-This is the development iteration. The sibling `SML_Workbench` remains the submission baseline. The submitted report, slides, saved benchmark evidence, Python forecasting and February model selection are preserved. All evaluation uses the admitted January–March extract; April–May remains held.
+This candidate converges the accepted source at `0f45a1a5e0cb3702bf50146fbbb3dea66012c974`. The statistical engine, dataset, saved evidence and Java implementation are unchanged. SML-P01 adds concise statistical explanations and restrained styling in React; the shipped JAR contains the freshly built polished interface. `start.sh` delegates to the candidate launcher so both entry points use the same isolated lifecycle. `README.upstream.md` preserves earlier operational history. The source README's old sibling-relative submission links and dated PIDs are historical, not candidate launch instructions.
 
-## Launch locally
+On the prepared workspace, from `SML_Final`: `bash 02_Demonstration/launch.sh`. Open http://127.0.0.1:8083. Stop with `bash 03_Application/repository/stop-candidate.sh`. Candidate PostgreSQL uses 55435 and `.local/pgdata`; its password and run history never enter Git. The original databases are never attached automatically.
 
-### Docker Desktop on this Mac
+`SHA256.json`, `AUDIT.md`, `DOCKER_ACCEPTANCE.md`, `README.upstream.md` and `compose.yaml` retain their original historical scope. The old SHA256 file describes the original baseline, not this candidate. Use `../../05_Release_Manifest/SML-P01/SHA256SUMS` for final release identities and `compose.workbench.yaml` for the full container app.
 
-The container setup uses `Dockerfile.workbench` and `compose.workbench.yaml`,
-with Compose project `sml_workbench_container`. Docker Desktop must be running.
-The existing local credential is in `.local/container.env` (mode 0600, ignored
-by Git); keep it with the persistent database. Do not replace that password
-when reusing the database volume.
+## Fresh machine / clean-folder procedure
+
+Required runtime: Java **21**; PostgreSQL **16**; Python **3.12 or 3.13**, with NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0 and scikit-learn 1.8.0. Python 3.13.18 and Java 21.0.13.1 were verified here; the historical container used Python 3.12.3 and Java 21.0.13. PostgreSQL 16.16 is installed here. Bash and `lsof` are launcher prerequisites.
+
+From this repository, provision only if needed:
 
 ```sh
-docker info
-docker compose version
-docker compose --env-file .local/container.env -f compose.workbench.yaml up -d --build --wait
-docker compose --env-file .local/container.env -f compose.workbench.yaml exec -T app /opt/venv/bin/python tests/audit.py
-docker compose --env-file .local/container.env -f compose.workbench.yaml exec -T app /opt/venv/bin/python tests/review_audit.py
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+AAT_PG_BIN=/path/to/postgresql16/bin AAT_JAVA_HOME=/path/to/java21 bash launch-candidate.sh
 ```
 
-Open **http://127.0.0.1:8082**. The React build is embedded in Java 21;
-the Python worker uses the exact versions in `requirements.txt`. PostgreSQL 16
-has no published host port. Named volumes `sml_workbench_container_db_data`
-and `sml_workbench_container_runs` retain history and CSV exports across app
-recreation. This setup is independent of the native app on 8081.
+Use real installed tool paths for overrides. Without overrides, the Mac launcher uses the installed Temurin 21 and `/opt/homebrew/opt/postgresql@16/bin`. An explicitly configured `AAT_DB_URL`, `AAT_DB_USER`, `AAT_DB_PASSWORD` must identify a dedicated database. Startup marks incomplete RUNNING rows FAILED, so never point two app instances at one database. Default ports are 8083 and 55435. Set `PORT` and `AAT_CANDIDATE_PG_PORT` for another isolated copy. `AAT_PYTHON` overrides the provisioned interpreter. A clean-folder copy started successfully with an empty database, but reused the installed interpreter/toolchains; offline dependency installation on a new machine is NOT TESTED.
 
-For a fresh database only, create the ignored credential before the first launch:
+The end-user release includes the accepted prebuilt `app/workbench.jar`, excluded from Git. Its SHA-256 is in the release manifest. A source checkout instead needs a source build or Docker. Rebuild prerequisites: Node 22 (Docker), npm lockfile, Maven 3.9.9, Java 21. Existing local Node 26.13.1 was observed, but no fresh build on Node 26 is claimed.
+
+```sh
+cd frontend
+npm ci --no-audit --no-fund
+cd ..
+AAT_MAVEN=/path/to/apache-maven-3.9.9/bin/mvn bash build-workbench.sh
+```
+
+`build-workbench.sh` type-checks/builds React, then runs Maven offline. Provision the Maven cache with `mvn -f backend/pom.xml package` only if absent. Node/Maven are build tools, not app runtime prerequisites. `report/build.py` is the retained historical document generator and has separate optional matplotlib/reportlab/python-pptx/font requirements. It is not part of application startup or experiment execution; use the accepted submitted documents instead of regenerating them.
+
+## Experiment and read-only audit
+
+```sh
+python3 tests/audit.py
+AAT_PYTHON=.venv/bin/python
+"$AAT_PYTHON" tests/timing.py
+```
+
+A requested standalone repeat of the accepted protocol uses a NEW output directory:
+
+```sh
+.venv/bin/python engine/study.py --mode history --out runs/manual-history-$(date -u +%Y%m%dT%H%M%SZ)
+```
+
+Standalone output does not create a database run record. The canonical application workflow is the UI/API. `tests/review_audit.py` is a mutating integration audit: it creates one real history-mode run. `tests/forecast_audit.py` also creates a run and temporarily withholds only that run's CSV. Do not rerun either merely to browse saved evidence. The release-level `05_Release_Manifest/verify_live.py` is read-only.
+
+## Container alternative
+
+Docker Desktop/Engine plus Compose are required. This candidate uses project `sml_final_candidate`, loopback 8083, volumes `sml_final_candidate_db_data` and `sml_final_candidate_runs`. It will not attach the old project's volumes. Create `.local/container.env` once for a FRESH candidate database:
 
 ```sh
 mkdir -p .local
 python3 -c 'import os,secrets; fd=os.open(".local/container.env",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.write(fd,("AAT_CONTAINER_DB_PASSWORD="+secrets.token_hex(32)+"\n").encode()); os.close(fd)'
+docker compose --env-file .local/container.env -f compose.workbench.yaml up -d --build --wait
 ```
 
-To recreate only the app, keeping the database and both volumes:
+Preserve the password with its database. Stop using the same Compose command ending in `stop`. No `down --volumes`. SML-P01 fresh Docker build, service startup and app-only recreation passed. The same completed run, review, 168-point forecast and nine export hashes survived; the database container and historical project stayed unchanged. See ../../05_Release_Manifest/SML-P01/evidence/docker_acceptance.json. Docker base tags and transitive OS packages are not digest-pinned, so byte-identical future image rebuilds are not claimed.
 
-```sh
-docker compose --env-file .local/container.env -f compose.workbench.yaml up -d --no-deps --force-recreate --wait app
-```
+## Runtime and limits
 
-To stop the container setup:
+React is embedded in the Java JAR. Spring Boot 3.5.7 invokes Python through `AAT_PYTHON`; PostgreSQL stores UUID, mode, state, timestamp, result and failure reason. CSV/JSON exports belong to `runs/<uuid>`. Same-ID/same-mode retries reopen the run; conflicting mode returns 409. Incomplete rows recover as FAILED on restart. There is no authentication, queue, public deployment or independent `/health`/`ready` endpoint. `/api/runs` tests database readiness; `/api/reference` plus a forecast request checks stored evidence. Worker readiness is established by the small integration run, not the health probe alone. Keep access on loopback unless an explicitly approved hosting boundary is added externally.
 
-```sh
-docker compose --env-file .local/container.env -f compose.workbench.yaml stop
-```
+## Current acceptance and maintenance
 
-Avoid `down --volumes` unless intentionally
-deleting container history and exports. See `DOCKER_ACCEPTANCE.md` for the
-verified run and persistence results. Local submission PDFs, slides and other
-binaries remain on disk and are excluded from the source commit.
-
-### Native workbench on 8081
-
-From this iteration folder, run:
-```sh
-bash start.sh
-```
-Open **http://localhost:8081**. If already running, open that address; the launcher refuses an occupied port. Ctrl+C stops a foreground launch. For the current background launch, inspect `.local/workbench.pid` and confirm that PID belongs to this iteration before stopping it.
-
-The launcher reuses the provisioned `.venv` and checks every pinned requirement without reinstalling packages. This iteration was verified with Python 3.13.18, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0 and scikit-learn 1.8.0. It selects the installed Temurin 21 on this Mac (override with `AAT_JAVA_HOME`), and uses the dedicated native PostgreSQL 16 cluster `.local/pgdata-native` at port **55433**, database **postgres**, role **aat**. That is the already provisioned iteration database, despite its generic database name. It checks the server's data-directory identity before attaching. Existing run history is retained. Keep this folder, database and `runs/` together; use one application instance for this database.
-
-`AAT_PYTHON` can select another provisioned compatible interpreter. Missing or incompatible packages produce the exact interpreter/package error. `AAT_PG_BIN` overrides native PostgreSQL tools. An explicitly configured dedicated database can instead use `AAT_DB_URL`, `AAT_DB_USER` and `AAT_DB_PASSWORD`. Without the native cluster or database override, the native launcher's separate database-only Docker fallback uses Compose project `sml_workbench_iteration` and port 55433; that fallback remains **untested**. Use the full container setup above for the verified Docker route. No database or package download is needed for the verified native route.
-
-## Explore a saved forecast
-
-The home view opens the archived submission reference. February selects **Tree / calendar**; the exploratory March leader is **Tree / history**. The two results remain distinct. The score table switches between February/March and MAE/RMSE/R².
-
-In **March forecast explorer**, choose any model and one of five explicit March blocks (1–7, 8–14, 15–21, 22–28, 29–31). Observed and predicted demand share one kW scale. Tab to **Inspect an hour**; Arrow keys move between stored hours and Home/End select the first/last. The exact listed timestamp, signed residual (observed − predicted) and absolute error are displayed in kW and exposed to assistive technology. Positive residual means underprediction.
-
-Each full export contains **722** hourly March predictions per model, ending at **2024-03-31 01:00:00**. The last block contains 50/72 hours: the missing March 31 02:00 label breaks the next 21 observed targets' 24-hour history windows. Blank plot intervals remain blank. Timestamps are the source's **timezone-naive listed clock labels**, with no timezone conversion or DST correction.
-
-If an older saved run has only its summary, the selected model's first **48** March labels remain viewable in March 1–7. Coverage is explicitly labelled **Older summary preview only**. Other models/later weeks show unavailable traces; no reconstruction or imputation occurs. All real exports inspected in this iteration had full CSVs; the legacy path was tested by temporarily withholding a new run's CSV and restoring it exactly.
-
-Choose **Run comparison** for a fresh Python fit on the same admitted development input. Both experiment modes remain supported. After reloading, use **Run history → Open run** to reopen it, or **View submission reference** to return to the archive.
-
-## Java projection and compatibility
-
-Existing `/api/dataset`, `/api/reference`, `/api/runs`, `/api/runs/{id}` and `/api/runs/{id}/review` response shapes are unchanged. New routes:
-
-- `/api/reference/forecast?model=Tree%20%2F%20calendar&start=2024-03-01&endExclusive=2024-03-08`
-- `/api/runs/{id}/forecast?model=Tree%20%2F%20history&start=2024-03-29&endExclusive=2024-04-01`
-
-A missing model parameter defaults to the February selection. An unknown model is HTTP 400. Dates must describe a nonempty slice of at most seven days inside March; April 1 is allowed only as the exclusive end. Invalid dates/ranges are HTTP 400, absent runs 404 and incomplete runs 409. Java serves stored rows, computes residuals/absolute errors, and validates export columns, finite values, hourly timestamps, unique keys, common model populations, summary counts/errors and legacy-preview agreement. An inconsistent export is HTTP 409, rather than a silent preview fallback. Responses include per-model coverage, slice missing hours, evidence type, units and timestamp convention. Python owns all fitting and selection.
-
-## Build and audit
-
-Reuse installed Node dependencies and project-local Maven:
-```sh
-bash build-workbench.sh
-```
-The build type-checks React, compiles Java with `--release 21`, embeds `frontend/dist` directly, and replaces `app/workbench.jar`. Maven runs offline using the provisioned cache. Missing tools/dependencies fail explicitly; provisioning them is a separate action. Node and Maven are needed only to rebuild.
-
-```sh
-python3 tests/audit.py
-AAT_URL=http://localhost:8081 python3 tests/review_audit.py
-AAT_URL=http://localhost:8081 python3 tests/forecast_audit.py
-```
-The numerical audit uses only the standard library and checks 2,183 source rows, 2,138 eligible targets, all saved predictions, 40 model-fold scores, 722 March targets and February selection. Tree/calendar March MAE remains 36.1530 kW; Tree/history is 35.7680 kW. `forecast_audit.py` independently checks every served March row against the raw exports, validates rejected requests and exercises a summary-only run. It creates one real comparison run, temporarily withholds only that run's CSV and restores it in `finally`.
-
-The browser audit reuses existing Playwright from the baseline environment **without modifying the baseline** and installed Chrome (override with `CHROME`):
-```sh
-../SML_Workbench/.venv/bin/python tests/forecast_browser.py
-AAT_URL=http://localhost:8081 CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' ../SML_Workbench/.venv/bin/python tests/http_audit.py
-```
-These require permission to launch Chrome outside a restricted sandbox. `forecast_browser.py` saves screenshots/receipts under `audit_forecast_20261130/`, tests native selectors, keyboard focus and range keys, phone layout, new-run execution, reload/reopening and preview/unavailable states. Native select popup arrow-key behavior in headless Mac Chrome was inconclusive; selectors were changed through Playwright's native `select_option`, with Tab focus and slider keys independently exercised. This is not a screen-reader acceptance audit.
-
-Starting identities, prediction inventory, retained failure logs, independent row receipts, visual captures and final checks are in `audit_forecast_20261130/`. `AUDIT.md` and `audit_20261130/` describe earlier baseline checks and retain their historical scope. No new submission copies or archives are produced.
-
-For scientific context read `report/SML_AAT_Report.pdf`, `report/SML_AAT_Presentation.pptx`, `data/PROVENANCE.md` and `engine/study.py`. The notebook and engine CLI remain available; use a compatible pinned environment for an explicitly requested refit. Hosting and GitHub are deferred.
+Use the SML-P01 final execution report and manifest for current status. Prior receipts keep their original scope. Routine verification is `python3 tests/audit.py` plus read-only reference retrieval; do not run fitting audits unnecessarily. Installed Google Chrome automation is prohibited by the user after macOS crash diagnostics. The completed earlier desktop/mobile receipt is retained; no new browser installation or profile modification is permitted. Only use an already available functional Playwright-managed headless runtime, with one worker and normal sandboxing, if a later change requires browser acceptance. Otherwise defer it.

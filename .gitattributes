@@ -3,3 +3,12 @@ data/*.csv -text whitespace=cr-at-eol
 evidence/*.csv -text whitespace=cr-at-eol
 # Keep the bundled font license's original formatting.
 report/fonts/OFL.txt -text whitespace=-blank-at-eol
+
+# SML-P01: binary submission formats and structured evidence.
+*.pdf binary
+*.pptx binary
+*.png binary
+*.ttf binary
+*.json text eol=lf
+# Never normalize hash-identified scientific CSV bytes.
+*.csv -text whitespace=cr-at-eol
