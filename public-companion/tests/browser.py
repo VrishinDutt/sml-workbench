@@ -9,6 +9,31 @@ try:
  from playwright.sync_api import sync_playwright, expect
 except ImportError:
  save(dict(status='OUTSTANDING',reason='Playwright Python module unavailable; no installation attempted'));sys.exit(2)
+def select_control(page, label):
+    """Locate a nested select by its direct label text."""
+    control = page.locator("label").filter(
+        has=page.locator("select")
+    ).locator("xpath=./select")
+
+    matches = control.evaluate_all("""
+        elements => elements.map((e, i) => ({
+            index: i,
+            label: Array.from(e.parentElement.childNodes)
+                .filter(n => n.nodeType === Node.TEXT_NODE)
+                .map(n => n.textContent)
+                .join('').trim()
+        }))
+    """)
+
+    indices = [m["index"] for m in matches if m["label"] == label]
+    assert len(indices) == 1, (
+        f"Expected one select labelled {label!r}; "
+        f"found {len(indices)}. Available: {matches}"
+    )
+    result = control.nth(indices[0])
+    expect(result).to_be_visible()
+    return result
+
 with sync_playwright() as p:
  try: browser=p.chromium.launch(headless=True)
  except Exception as e:
@@ -26,35 +51,35 @@ with sync_playwright() as p:
   for anchor in ['Model comparison','Forecasts','Residuals','Features','Methodology']:
    page.get_by_role('navigation').get_by_role('link',name=anchor,exact=True).click()
   for partition in ['february','march']:
-   page.get_by_label('Evaluation partition').select_option(partition)
+   select_control(page, 'Evaluation partition').select_option(partition)
    for metric in ['mae','rmse','r2']:
-    page.get_by_label('Metric',exact=True).select_option(metric)
+    select_control(page, 'Metric').select_option(metric)
     scores=d['summary']['selection'] if partition=='february' else {s['model']:s for s in d['summary']['march']}
     for m in models:
      row=page.locator('#comparison table').first.locator('tbody tr').filter(has=page.get_by_role('rowheader',name=m,exact=False))
      expect(row.locator('td').first).to_have_text(f'{scores[m][metric]:,.6f}')
   for m in models:
-   page.get_by_label('Forecast model',exact=True).select_option(m)
+   select_control(page, 'Forecast model').select_option(m)
    for w in range(5):
-    page.get_by_label('March week').select_option(str(w))
+    select_control(page, 'March week').select_option(str(w))
     expect(page.locator('.coverage')).to_contain_text('hours in this slice')
     slider=page.get_by_label('Inspect an hour',exact=True)
     slider.focus();slider.press('End');expect(page.locator('output.point')).to_contain_text('kW')
     slider.press('Home');slider.press('ArrowRight')
-  page.get_by_label('Residual population').select_option('march')
+  select_control(page, 'Residual population').select_option('march')
   expect(page.locator('#residuals svg')).to_be_visible()
-  page.get_by_label('Residual population').select_option('training')
-  page.get_by_label('Coefficient model').select_option('Tree / history')
+  select_control(page, 'Residual population').select_option('training')
+  select_control(page, 'Coefficient model').select_option('Tree / history')
   expect(page.locator('#features .empty')).to_contain_text('No saved coefficients')
-  page.get_by_label('Coefficient model').select_option('OLS / history')
+  select_control(page, 'Coefficient model').select_option('OLS / history')
   for f in ['Feb 1–7','Feb 8–14','Feb 15–21','Feb 22–29','March']:
-   page.get_by_label('Coefficient fold').select_option(f)
+   select_control(page, 'Coefficient fold').select_option(f)
    expect(page.locator('#features table').first).to_contain_text('lag1')
-  for ref in ['actual','lag1','weekend']:page.get_by_label('Correlation reference').select_option(ref)
+  for ref in ['actual','lag1','weekend']:select_control(page, 'Correlation reference').select_option(ref)
   # Native selects reject unknown options; injecting an empty value exercises the guarded empty state.
-  page.get_by_label('Forecast model',exact=True).evaluate("e => {e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));}")
+  select_control(page, 'Forecast model').evaluate("e => {e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));}")
   expect(page.locator('#forecast .empty')).to_contain_text('No saved trace')
-  page.get_by_label('Forecast model',exact=True).select_option('Tree / calendar')
+  select_control(page, 'Forecast model').select_option('Tree / calendar')
   for size,name in [({'width':1280,'height':960},'desktop'),({'width':390,'height':844},'mobile')]:
    page.set_viewport_size(size)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),name
