@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "productionBytesOnly": true,
+  "cleanAndReferralURLs": true,
+  "allAssetsByteEquivalent": true,
+  "noBackendStarted": true,
+  "apiPathsReturn404": true,
+  "postUnsupported": true,
+  "browserAcceptance": "OUTSTANDING; HTTP checks do not execute JavaScript"
+}

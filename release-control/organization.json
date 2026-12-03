@@ -1,0 +1,20 @@
+{
+  "canonicalRoot": "/Users/vrishin_dutt/Documents/Academics/Semester_V/SML",
+  "components": {
+    "Repository": [
+      "PREPARED.md"
+    ],
+    "Deliverables": [
+      "PREPARED.md"
+    ],
+    "Release_Control": [
+      "PREPARED.md"
+    ],
+    "Hosting": [
+      "PREPARED.md"
+    ]
+  },
+  "repositoryMigrated": false,
+  "databaseMigrated": false,
+  "currentReleaseExists": false
+}

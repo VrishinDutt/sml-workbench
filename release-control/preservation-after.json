@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "baseline": "733f846d2a90e5ae09665771b52b22f3a229096b",
+  "acceptedTrackedFiles": 50,
+  "protectedExternalFiles": 167,
+  "allAcceptedTrackedBytesUnchanged": true,
+  "allRecordedAcademicArchivesRunsAndJarUnchanged": true,
+  "liveDatabase": "Not hashed or copied while active; no database writes issued"
+}

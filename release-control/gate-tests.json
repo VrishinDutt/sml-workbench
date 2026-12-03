@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "extraFileRejected": true,
+  "changedBytesRejected": true,
+  "changedModeRejected": true,
+  "nestedOriginalManifestIncluded": true,
+  "missingAcceptanceRejected": true,
+  "dirtyMigrationRejectedBeforeCopy": true,
+  "noReleasePointerPublished": true
+}

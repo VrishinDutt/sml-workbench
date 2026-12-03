@@ -1,0 +1,8 @@
+Meter data: Lukas Köster, Jan Bengsch and Kristina N. Widell.
+Replication Data for: Improving thermal energy efficiency in a Norwegian dairy utilising integrated CO2 refrigeration systems: performance data and energy efficiency improvement possibilities.
+Zenodo v2, https://doi.org/10.5281/zenodo.22877098
+License: Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/
+Changes: January–March 2024 development extract; accepted predictive modelling outputs, deterministic JSON conversion and interactive visualizations. No endorsement by the dataset authors is implied. No April–May data are distributed here.
+Source data file: 03_DATA_electric_boiler_consumption_in_kW.csv.
+This companion is a read-only interface to saved evidence. No remote Java, Python or PostgreSQL execution is provided. No prospective or industrial deployment validation is claimed.

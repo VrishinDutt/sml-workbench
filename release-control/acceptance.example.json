@@ -1,0 +1,18 @@
+{
+  "commit": "REPLACE_AFTER_COMMIT",
+  "deploymentCommit": "REPLACE_WITH_SAME_PRODUCTION_COMMIT",
+  "deploymentURL": "https://REPLACE_WITH_ACCEPTED_PRODUCTION_URL",
+  "browserReceipt": "/absolute/path/to/production-browser.json",
+  "humanCompanionAcceptance": false,
+  "humanVisualAcceptance": false,
+  "productionAcceptance": false,
+  "academicMetadataAcknowledged": false,
+  "privateBackupCompletenessAccepted": false,
+  "privateBackups": [
+    {"coverage":"candidate-database","path":"/absolute/path/candidate.dump","sha256":"REPLACE","restorationVerified":false},
+    {"coverage":"candidate-exports","path":"/absolute/path/candidate-exports.tar.gz","sha256":"REPLACE","restorationVerified":false},
+    {"coverage":"historical-database","path":"/absolute/path/iteration_native_history_20261202.dump","sha256":"REPLACE","restorationVerified":false},
+    {"coverage":"historical-exports","path":"/absolute/path/historical_run_exports_20261202.tar.gz","sha256":"REPLACE","restorationVerified":false},
+    {"coverage":"docker-history","path":"/absolute/path/verified-docker-volume-backup.tar.gz","sha256":"REPLACE","restorationVerified":false}
+  ]
+}

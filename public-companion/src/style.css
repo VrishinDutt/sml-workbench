@@ -1,0 +1,29 @@
+html { scroll-padding-top: 1rem; }
+body { font-size: 16px; }
+.lead { max-width: 58ch; font-size: 1.08rem; }
+nav, .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 10px 0 20px; }
+a { color: #235b49; text-underline-offset: 3px; }
+nav a { padding-block: 6px; }
+.notice { border-left: 3px solid #9d492d; padding: 10px 16px; margin: 8px 0 24px; background: #f0e9df; }
+.intro { align-items: start; }
+.source { white-space: normal; }
+.header-inner { flex-wrap: wrap; }
+label, .legend, .point, thead th, .card span, .card p, footer, .source { font-size: .9rem; }
+.eyebrow { font-size: .82rem; }
+.table-wrap { overflow-x: auto; margin-block: 12px; }
+caption { text-align: left; color: #52655a; font-size: .9rem; padding-bottom: 8px; }
+th, td { vertical-align: top; }
+.table-wrap th:first-child { min-width: 150px; }
+select { max-width: 100%; min-height: 44px; }
+.filters label { max-width: 100%; min-width: 0; }
+details { margin-block: 16px; }
+summary { padding-block: 8px; }
+section { scroll-margin-block: 1rem; }
+.histogram { display: block; width: 100%; max-width: 800px; height: auto; margin-block: 20px; font: 14px system-ui; fill: #263c32; }
+.score-bars { margin-block: 18px; display: grid; gap: 6px; }
+.score-bars div { display: grid; grid-template-columns: minmax(130px, 170px) 1fr; align-items: center; gap: 14px; font-size: .9rem; }
+meter { width: 100%; height: 16px; accent-color: #537562; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus { position: fixed; left: 12px; top: 12px; background: white; padding: 12px; z-index: 10; }
+code { overflow-wrap: anywhere; }
+@media (max-width: 680px) { .intro { display: block; } .cards { gap: 8px; } h1 { font-size: 2.8rem; } .source { margin-top: 8px; } .section-head { display: block; } .histogram { min-height: 160px; } }

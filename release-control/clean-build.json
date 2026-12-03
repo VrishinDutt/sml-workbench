@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "cleanRoot": "/private/tmp/sml-h01-clean-yewyyudp/public-companion",
+  "acceptedEvidenceDirectoryAbsent": true,
+  "pythonPreparationToolAbsent": true,
+  "vercelUploadAllowlistOnly": true,
+  "identicalProductionBytes": true,
+  "offlineLockfileInstall": true
+}

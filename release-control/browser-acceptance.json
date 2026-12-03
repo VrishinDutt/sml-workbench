@@ -1,0 +1,5 @@
+{
+  "status": "OUTSTANDING",
+  "reason": "Existing Playwright-managed Chromium unavailable; no browser download or installed Chrome attempted",
+  "exitCode": 2
+}

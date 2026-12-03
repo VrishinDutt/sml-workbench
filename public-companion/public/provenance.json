@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "acceptedCommit": "733f846d2a90e5ae09665771b52b22f3a229096b",
+  "sources": {
+    "summary.json": "c0de29f7c1cc7fedb259cb29ee06ab9c4d7eecaa34ae0940c454b58350322d0a",
+    "predictions.csv": "e087f3768ae12dfa89bc917d01b295d43834ee9da79eb3354d3d18890d6bfab3",
+    "training_residuals.csv": "016628ecd238238416c35c00a02486309be4f7dfcc2078ec63935f10c1bbeafe",
+    "fold_scores.csv": "6d388c65a425c86bf1bd577d77860ff35947b1b62866108c721b148b006513e9",
+    "coefficients.csv": "419b82bcb91fdc54902d0a525984c79ef93f51b07b1e41a443be756adcfe5aa4",
+    "feature_selection.csv": "6145b1a1d51934319987ebdad60e9cca7e8800f5b7514a7c3e69e8ae7126e3ca",
+    "correlations.csv": "95626d593fe11e4fa9d595834512a5693d51b47055ad23eb4d4bdaa7cb3bcbc0",
+    "descriptive.csv": "741be8abe548162419807c400bbab37dc16ec3a22081074ba152c2bddce741b1"
+  },
+  "outputSha256": "98fbf878cc5525041baa1e566f84624cdbdf3d5098b5588321321dea034fbf01",
+  "transform": "Python stdlib csv.DictReader: numeric fields converted to IEEE-754 doubles, others strings; summary verbatim JSON values; UTF-8 compact JSON, original row order, no rounding, no fitting, no imputation. UI computes residuals, counts and histogram bins only.",
+  "transformSha256": "5f7606fb325b30dd3109bc54cb6c7de0f21c6a93e82abbf4da755b9481626442",
+  "schemas": {
+    "predictions.csv": [
+      "timestamp",
+      "fold",
+      "model",
+      "actual",
+      "predicted"
+    ],
+    "training_residuals.csv": [
+      "timestamp",
+      "fitted",
+      "residual"
+    ],
+    "fold_scores.csv": [
+      "fold",
+      "model",
+      "n",
+      "train_n",
+      "mae",
+      "rmse",
+      "r2"
+    ],
+    "coefficients.csv": [
+      "fold",
+      "model",
+      "term",
+      "value"
+    ],
+    "feature_selection.csv": [
+      "fold",
+      "group",
+      "features",
+      "alpha"
+    ],
+    "correlations.csv": [
+      "",
+      "actual",
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag6",
+      "lag12",
+      "lag24",
+      "hour_sin",
+      "hour_cos",
+      "weekend"
+    ],
+    "descriptive.csv": [
+      "",
+      "actual"
+    ]
+  },
+  "rowCounts": {
+    "predictions.csv": 11344,
+    "training_residuals.csv": 1416,
+    "fold_scores.csv": 40,
+    "coefficients.csv": 75,
+    "feature_selection.csv": 10,
+    "correlations.csv": 10,
+    "descriptive.csv": 8
+  },
+  "license": "CC BY 4.0",
+  "source": "https://doi.org/10.5281/zenodo.22877098",
+  "modifications": "January–March extract, accepted modelling outputs and deterministic serialization; no endorsement implied"
+}

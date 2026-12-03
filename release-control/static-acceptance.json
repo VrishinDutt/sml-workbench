@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "acceptedTrackedFiles": 50,
+  "sourceFiles": 8,
+  "predictionRows": 11344,
+  "exactSerializedValues": true,
+  "foldMetricsVerified": 40,
+  "pooledFebruaryMetricsVerified": 8,
+  "matchedPopulations": true,
+  "noBackendReferences": true,
+  "publicPayloadPrivacyScan": true,
+  "payload": {
+    "NOTICE.txt": {
+      "bytes": 900,
+      "sha256": "82bcabfac910084b863ed3420f737221b96bead815b54e5a94528a36c8e5598f"
+    },
+    "assets/index-CfyGxpqq.js": {
+      "bytes": 164551,
+      "sha256": "2c02dbf0b2053fc3083566dfaf34a01e32c43870f9a27703f46533fbf4f151c7"
+    },
+    "assets/index-dbeCPY-P.css": {
+      "bytes": 5637,
+      "sha256": "37190c8e98c9a10552993dca0a1da6a9b3e351dab589844308e5f396547daa4c"
+    },
+    "evidence.json": {
+      "bytes": 1529013,
+      "sha256": "98fbf878cc5525041baa1e566f84624cdbdf3d5098b5588321321dea034fbf01"
+    },
+    "index.html": {
+      "bytes": 595,
+      "sha256": "01d883897f39c9cddfe0f14d7a066e0c118e943dbf4c57e321e43256c7a4bdd5"
+    },
+    "provenance.json": {
+      "bytes": 2532,
+      "sha256": "6c5d2d04f1b78dcb6733d6cdda268aad5a6b175d23f36d495d58166e7feec8fc"
+    }
+  }
+}

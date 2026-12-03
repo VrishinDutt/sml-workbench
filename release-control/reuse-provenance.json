@@ -1,0 +1,9 @@
+{
+  "acceptedCommit": "733f846d2a90e5ae09665771b52b22f3a229096b",
+  "styleSource": "frontend/src/style.css",
+  "styleSha256": "13bf98d789d0e84c9aacd0ed5c004e23f9d913601d5aba190c9b281b5315de23",
+  "chartSource": "frontend/src/ForecastExplorer.tsx",
+  "chartSourceSha256": "f4d965edc1a27ee46c0014bbaec2d41685e05e3ff44a2bc4d90d3192606169fe",
+  "chartTransformation": "Retain everything before export function ForecastExplorer, add export to TraceChart; API-dependent parent omitted",
+  "noStatisticalEngineImports": true
+}

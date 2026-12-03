@@ -1,0 +1,12 @@
+*
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vercel.json
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/check-data.mjs

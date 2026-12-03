@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "release": "/Users/vrishin_dutt/Documents/Academics/SML_Final/03_Application/repository/release-control/work/SML-R01-1796239990431916000",
+  "archive": "/Users/vrishin_dutt/Documents/Academics/SML_Final/03_Application/repository/release-control/work/SML-R01-1796239990431916000.tar.gz",
+  "archiveSha256": "5fc17785b81b6d5731aa73c81e16d747d66bb5394bfd2997f957fd3922cfdab6",
+  "manifestSha256": "4f5b2176d5429884bde516cae0ea315c59551f4de50c1920645140f60518f847",
+  "files": 306,
+  "independentExtraction": "/private/tmp/sml-r01-extract-0xhi06k6/SML",
+  "pointerPublished": false,
+  "scope": "File identity and clean extraction only; not fresh-machine app or database restoration"
+}
